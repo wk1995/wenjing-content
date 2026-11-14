@@ -2,7 +2,7 @@
 template: project/brief
 template_version: 2026-07-16
 status: draft
-updated: 2026-11-04
+updated: 2026-11-14
 ---
 
 # SSH 学习文档需求
@@ -57,6 +57,8 @@ updated: 2026-11-04
 - 继续保留八篇结构与既有学习起点；审校不等于在用户设备上完成实验。
 
 ## 交付物
+
+- Windows 通过 Tailscale 登录 Mac Studio 的独立实操文档，覆盖首次握手、Windows 公钥授权和指定的 SSH 别名。仓库使用示例地址和账号。
 
 - 项目导航与八篇分层学习文档。
 - 项目模板要求的方案、来源、调研及共用主线文件。

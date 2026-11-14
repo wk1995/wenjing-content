@@ -2,7 +2,7 @@
 template: project/sources
 template_version: 2026-07-16
 status: draft
-updated: 2026-11-04
+updated: 2026-11-14
 ---
 
 # SSH 学习资料来源与分篇结构
@@ -29,6 +29,7 @@ updated: 2026-11-04
 | 06 | [安全与运维](doc/06-security-and-operations.md) | 进阶 | 权限、授权和配置变更需要分别管理 | 账号权限、开放范围、密钥管理、主机变更、配置检查、退出/中断/重连与长任务、代理转发、自测 | 备用：SSH 长期使用时要管好什么；素材：配置变更顺序 |
 | 07 | [连接原理](doc/07-how-ssh-works.md) | 进阶 | 网络、主机认证、用户认证、通道各有分工 | 认证/加密/完整性/通道术语、六步简化流程、文件对应、加密范围、免密表述、自测 | 备用：输入 ssh 后发生了什么；素材：协议流程与加密范围文字图 |
 | 08 | [排错与命令速查](doc/08-troubleshooting.md) | 查阅 | 按失败阶段找原因，避免盲目改密码和清空信任记录 | 阶段图、报错与密码提示、隧道实验/端口占用、无响应退出、双网卡与跳板排错、Linux 查询、日志、配置、公钥/主机记录/权限、提问模板 | 备用：SSH 连接失败从哪里查；素材：症状与检查表 |
+| 09 | [Windows 通过 Tailscale 登录 Mac Studio](doc/09-windows-tailscale-mac.md) | 实用 | 先验证网络和主机身份，再配置公钥及别名 | 查地址和账号、首次登录、Windows 公钥生成与授权、客户端别名、仅公钥验证、排错 | 素材：Windows 客户端配置和报错对照表 |
 
 ## 来源列表
 
@@ -65,6 +66,9 @@ updated: 2026-11-04
 | S27 | 苹果 在终端中指定文件和文件夹 | [Specify files and folders](https://support.apple.com/guide/terminal/specify-files-and-folders-apd3cf6fe02-3ec8-48f1-951f-866e52955fc8/mac) | 动态指南，未固定发布日期 | 2026-11-04 | macOS Terminal 与 Unix 风格路径；不泛化为 PowerShell 路径语法 | 绝对路径、相对路径、主目录和文件名空格 |
 | S28 | 微软 Key-based authentication in OpenSSH for Windows | [OpenSSH key management](https://learn.microsoft.com/en-us/windows-server/administration/openssh/openssh_keymanagement) | 动态指南，未固定发布日期 | 2026-11-04 | Windows OpenSSH 用户密钥；本教程目标是 Mac，非 Windows 服务端 | Windows 客户端 ssh-keygen 生成用户密钥、私钥与公钥的保存和授权角色 |
 | S29 | Python http.server 文档 | [http.server](https://docs.python.org/3.13/library/http.server.html) | 固定到 Python 3.13 文档系列 | 2026-11-04 | Python 3.13 文档语义；示例需有可用 Python 3，--bind 自 3.4 提供 | -m http.server、监听端口、--bind 回环地址、默认提供当前目录；仅用于临时实验 |
+| S30 | Tailscale Protect your SSH servers using Tailscale | [SSH over Tailscale](https://tailscale.com/docs/reference/ssh-over-tailscale) | 动态文档 | 2026-11-14 | 已配置 OpenSSH 的目标和具备访问权限的 tailnet 客户端 | 普通 SSH 可以通过 Tailscale 网络连接，并由目标 OpenSSH 处理认证 |
+| S31 | Tailscale Install Tailscale on Windows | [Windows 安装指南](https://tailscale.com/docs/install/windows) | 动态文档 | 2026-11-14 | Windows 客户端桌面安装流程 | 安装客户端、从托盘打开和登录 |
+| S32 | Tailscale How Tailscale assigns IP addresses | [查看设备地址](https://tailscale.com/docs/concepts/ip-and-dns-addresses) | 动态文档 | 2026-11-14 | tailnet 内的设备地址 | 查找目标设备的 Tailscale IP |
 
 ## 可引用事实与使用边界
 
@@ -89,6 +93,7 @@ updated: 2026-11-04
 | authorized_keys 允许空行，每把公钥完整占一行 | S4 | 03 | 追加公钥前先确保换行，不覆盖已有授权列表 |
 | Windows 可生成自己的用户密钥并把公钥授权给目标 Mac | S2、S4、S28 | 03、04 | 区分 Windows 本机 PowerShell 与登录后的 Mac Shell，不将 Windows 服务端 ACL 规则套给 Mac |
 | Python http.server 可限制回环监听并从当前目录提供内容 | S29 | 05、08 | 需要用户已有 Python；不是正式网站服务，不证明 SSH 实网链路已测试 |
+| Windows 可通过获准访问的 Tailscale 地址连接 macOS 远程登录服务 | S7、S9、S19、S28、S30～S32 | 09 | Windows 到目标的访问策略和登录结果须从 Windows 验证 |
 
 ## 示例与素材规划
 

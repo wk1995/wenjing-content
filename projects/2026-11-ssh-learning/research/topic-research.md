@@ -2,7 +2,7 @@
 template: project/research/topic-research
 template_version: 2026-07-16
 status: draft
-updated: 2026-11-04
+updated: 2026-11-14
 ---
 
 # SSH 新手学习需求与资料调研
@@ -87,6 +87,9 @@ updated: 2026-11-04
 - 实测边界：未开启用户 SSH、生成真实密钥、修改网卡/路由/防火墙；没有在用户 Windows 或家庭 Mac 上运行练习。服务端配置示例仍按官方语义审校，不声称已执行 sshd -t。
 
 ## 核验记录
+
+- 2026-11-14 补充 Windows 通过 Tailscale 访问 macOS 远程登录的步骤。已核对 Tailscale 的普通 SSH、Windows 安装和设备地址资料，以及微软的 Windows OpenSSH 密钥指南。来源见 S28、S30～S32。
+- 已在目标 Mac 本机通过它的 Tailscale IPv4 地址完成 SSH 握手，并和本机 ED25519 主机公钥比对。Windows 端到端连接和公钥认证仍待用户实际验证。
 
 - 核验日期：2026-11-03。
 - 已执行：抓取并读取 sources.md 中列明的官方网页关键内容，检查正文与示例的适用边界。
